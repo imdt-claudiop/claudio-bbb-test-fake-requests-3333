@@ -1,6 +1,9 @@
 # Design notes
 
-- `parse.js` turns text into request objects. Bad lines are skipped, never fatal.
+- `parseRequest` returns a request object or `null` for a malformed line. It throws
+  `MissingAttendeesError` when an otherwise valid request has no attendees.
+- `parseRequests` skips invalid lines and reports missing attendees through the optional
+  `onError(error, line)` callback. The CLI uses this callback to print the error to stderr.
 - `schedule.js` holds the conflict rules: two requests conflict when they overlap in time and share
   at least one attendee.
 - `format.js` is presentation only.

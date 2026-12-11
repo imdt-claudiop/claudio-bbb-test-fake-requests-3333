@@ -9,7 +9,9 @@ if (!file) {
   console.error('usage: fake-requests <file>');
   process.exit(2);
 }
-const reqs = parseRequests(readFileSync(file, 'utf8'));
+const reqs = parseRequests(readFileSync(file, 'utf8'), {
+  onError: (error) => console.error(error.message),
+});
 for (const r of reqs) console.log(formatRequest(r));
 const cs = conflicts(reqs);
 for (const c of cs) console.log(formatConflict(c));
