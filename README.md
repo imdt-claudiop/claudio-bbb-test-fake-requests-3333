@@ -29,3 +29,8 @@ npm ci
 npm run lint
 npm test
 ```
+
+## Como contribuir
+
+1. Use Node.js 22, the version used in CI. Run `npm ci`, `npm run lint`, and `npm test` in that order.
+2. Create a branch from `main`, commit your changes, and open a pull request targeting `main`. Wait for lint and tests to pass in CI.
