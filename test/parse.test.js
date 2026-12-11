@@ -12,8 +12,8 @@ test('parses a full line', () => {
 
 test('rejects bad lines', () => {
   assert.equal(parseRequest('nope'), null);
-  assert.equal(parseRequest('x | not a date | 30'), null);
-  assert.equal(parseRequest('x | 2026-01-15 14:00 | -5'), null);
+  assert.equal(parseRequest('x | not a date | 30 | ana'), null);
+  assert.equal(parseRequest('x | 2026-01-15 14:00 | -5 | ana'), null);
 });
 
 test('parses many and skips junk', () => {
