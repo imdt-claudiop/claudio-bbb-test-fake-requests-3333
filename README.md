@@ -21,7 +21,9 @@ Each request must include at least one attendee.
 npx fake-requests requests.txt
 ```
 
-Prints every request and every conflict. Exits with 1 when there is at least one conflict.
+Prints accepted requests and conflicts to stdout. Requests without attendees are skipped
+and reported on stderr. These rejections do not affect the exit code. The CLI exits with
+1 when there is at least one conflict and 0 when there are none.
 
 ## Development
 
