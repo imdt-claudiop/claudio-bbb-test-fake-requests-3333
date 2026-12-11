@@ -22,7 +22,9 @@ At least one attendee is required; a request without attendees is refused with a
 npx fake-requests requests.txt
 ```
 
-Prints every request and every conflict. Exits with 1 when there is at least one conflict.
+Prints every request and every conflict after reading the file. Exits with 1 when there is at
+least one conflict. If any request lacks attendees, the command reports the error to stderr
+and exits with 2 without printing any results, even when other lines are valid.
 
 ## Development
 

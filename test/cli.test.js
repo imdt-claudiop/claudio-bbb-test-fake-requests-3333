@@ -4,6 +4,9 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const cliPath = fileURLToPath(new URL('../src/cli.js', import.meta.url));
 
 const validRequest = 'Team sync | 2026-01-15 14:00 | 30 | ana, bruno';
 
@@ -13,7 +16,7 @@ function runCli(t, input) {
   const file = join(directory, 'requests.txt');
   writeFileSync(file, input);
 
-  return spawnSync(process.execPath, ['src/cli.js', file], { encoding: 'utf8' });
+  return spawnSync(process.execPath, [cliPath, file], { encoding: 'utf8' });
 }
 
 test('fails the read when a request has no attendees', (t) => {
