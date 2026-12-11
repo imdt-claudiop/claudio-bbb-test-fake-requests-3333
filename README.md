@@ -32,14 +32,8 @@ npm test
 
 ## Contributing
 
-Run these checks locally with Node.js 22 before opening a pull request.
-CI runs the same commands on Node.js 22.
-
-```sh
-npm ci
-npm run lint
-npm test
-```
+Before opening a pull request, run the commands in [Development](#development)
+with Node.js 22. CI runs the same commands on Node.js 22.
 
 Create a branch from an up-to-date `main`, commit your changes, and push
 your branch. Once lint and tests pass, open a pull request targeting `main`.
