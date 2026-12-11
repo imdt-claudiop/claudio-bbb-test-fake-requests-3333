@@ -41,5 +41,5 @@ npm test
 ```
 
 Para abrir um pull request (PR), crie uma branch a partir da `main` atualizada,
-faça o commit das suas alterações, envie a branch com `git push` e abra o PR
+faça o commit das suas alterações, envie a branch com `git push -u origin HEAD` e abra o PR
 com destino à `main`.
