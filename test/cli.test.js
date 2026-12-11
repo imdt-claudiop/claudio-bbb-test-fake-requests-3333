@@ -20,9 +20,17 @@ function runCli(t, lines) {
 }
 
 test('reports and skips a request without attendees', (t) => {
-  const { status, stdout, stderr } = runCli(t, [rejected, planning]);
+  const { status, stdout, stderr } = runCli(t, [
+    rejected,
+    '',
+    'junk',
+    planning,
+    `${rejected} |`,
+    `${rejected} |   `,
+    `${rejected} | , , `,
+  ]);
 
-  assert.equal(stderr.trim(), rejectionMessage);
+  assert.deepEqual(stderr.trim().split('\n'), [1, 5, 6, 7].map((line) => `line ${line}: ${rejectionMessage}`));
   assert.match(stdout, /Planning/);
   assert.doesNotMatch(stdout, /Team sync/);
   assert.equal(status, 0);
@@ -32,7 +40,7 @@ test('reports missing attendees and exits with status 1 for overlapping requests
   const review = 'Review | 2026-01-15 14:15 | 30 | ana';
   const { status, stdout, stderr } = runCli(t, [rejected, planning, review]);
 
-  assert.equal(stderr.trim(), rejectionMessage);
+  assert.equal(stderr.trim(), `line 1: ${rejectionMessage}`);
   assert.match(stdout, /^conflict: "Planning" x "Review" \(ana\)$/m);
   assert.equal(status, 1);
 });

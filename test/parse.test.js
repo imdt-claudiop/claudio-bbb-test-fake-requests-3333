@@ -34,14 +34,15 @@ test('reports missing attendees and continues parsing subsequent requests', () =
   const missingAttendees = 'Team sync | 2026-01-15 14:00 | 30 | ';
   const valid = 'Planning | 2026-01-15 15:00 | 30 | ana';
   const errors = [];
-  const requests = parseRequests([missingAttendees, 'junk', valid].join('\n'), {
-    onError: (error, line) => errors.push({ error, line }),
+  const requests = parseRequests(['junk', '', missingAttendees, valid].join('\n'), {
+    onError: (error, line, lineNumber) => errors.push({ error, line, lineNumber }),
   });
 
   assert.deepEqual(requests, [parseRequest(valid)]);
   assert.equal(errors.length, 1);
   assert.ok(errors[0].error instanceof MissingAttendeesError);
   assert.equal(errors[0].line, missingAttendees);
+  assert.equal(errors[0].lineNumber, 3);
 });
 
 test('skips a request with no attendees when no callback is provided', () => {

@@ -24,13 +24,13 @@ export function parseRequest(line) {
 
 export function parseRequests(text, { onError } = {}) {
   const requests = [];
-  for (const line of String(text).split('\n')) {
+  for (const [index, line] of String(text).split('\n').entries()) {
     try {
       const request = parseRequest(line);
       if (request) requests.push(request);
     } catch (error) {
       if (!(error instanceof MissingAttendeesError)) throw error;
-      onError?.(error, line);
+      onError?.(error, line, index + 1);
     }
   }
   return requests;

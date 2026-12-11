@@ -20,7 +20,9 @@ title, start time (UTC), duration in minutes, and a comma separated list of atte
 npx fake-requests requests.txt
 ```
 
-Prints valid requests and their conflicts. Each request must include at least one attendee: requests without attendees are skipped with a message on stderr and do not change the exit code. Exits with 1 when there is at least one conflict.
+Prints valid requests and their conflicts. Each request must include at least one attendee.
+For each request without attendees, the CLI prints the line number and a message on stderr,
+then continues processing the file. Exits with 1 when there is at least one conflict.
 
 ## Development
 
