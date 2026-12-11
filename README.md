@@ -29,3 +29,15 @@ npm ci
 npm run lint
 npm test
 ```
+
+## How to contribute
+
+Create a branch from `main`. Install dependencies and run the same checks as CI with Node.js 22:
+
+```
+npm ci
+npm run lint
+npm test
+```
+
+Commit your changes and open a pull request targeting `main`. Make sure lint and tests pass in CI.
