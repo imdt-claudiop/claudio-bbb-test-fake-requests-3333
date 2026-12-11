@@ -20,3 +20,22 @@ test('parses many and skips junk', () => {
   const rs = parseRequests('a | 2026-01-15 14:00 | 30 | ana\n\njunk\nb | 2026-01-15 15:00 | 15 | bruno');
   assert.equal(rs.length, 2);
 });
+
+test('rejects requests without attendees and reports why', () => {
+  const request = 'Team sync | 2026-01-15 14:00 | 30';
+  for (const suffix of ['', ' |   ', ' | , , ']) {
+    const errors = [];
+    assert.equal(parseRequest(request + suffix, (message) => errors.push(message)), null);
+    assert.deepEqual(errors, ['Team sync: at least one attendee is required.']);
+  }
+});
+
+test('reports requests without attendees and continues parsing other lines', () => {
+  const errors = [];
+  const requests = parseRequests(
+    'Empty meeting | 2026-01-15 14:00 | 30\nValid meeting | 2026-01-15 15:00 | 30 | ana',
+    (message) => errors.push(message),
+  );
+  assert.deepEqual(requests.map(({ title }) => title), ['Valid meeting']);
+  assert.deepEqual(errors, ['Empty meeting: at least one attendee is required.']);
+});
