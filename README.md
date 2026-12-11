@@ -29,3 +29,13 @@ npm ci
 npm run lint
 npm test
 ```
+
+## Como contribuir
+
+Use o Node.js 22 e rode os comandos da seção [Development](#development).
+
+Para abrir um pull request (PR), crie uma branch a partir da `main` atualizada,
+faça o commit das suas alterações, envie a branch com `git push -u origin HEAD` e abra o PR
+com destino à `main`. Se você não tiver acesso de escrita ao repositório,
+envie a branch para um fork e abra o PR do fork para a `main` do repositório
+original.
