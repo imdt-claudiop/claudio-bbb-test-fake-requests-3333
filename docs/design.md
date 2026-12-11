@@ -8,4 +8,5 @@
   at least one attendee.
 - `format.js` is presentation only.
 - The CLI exits with 0 for clean input without conflicts, 1 for conflicts only, and 2 for usage
-  or input errors. When input errors and conflicts coexist, status 2 takes precedence.
+  or input errors, including file read failures and requests without attendees. When input
+  errors and conflicts coexist, status 2 takes precedence.

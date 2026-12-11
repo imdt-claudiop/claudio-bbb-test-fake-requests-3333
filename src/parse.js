@@ -8,6 +8,7 @@ export class ParseError extends Error {
 
 // Parses a request line like "Team sync | 2026-01-15 14:00 | 30 | ana, bruno".
 // Returns { title, start, minutes, attendees } or null when the line is not a request.
+// Throws ParseError when an otherwise valid request has no attendees.
 export function parseRequest(line) {
   const parts = String(line).split('|').map((p) => p.trim());
   if (parts.length < 3) return null;

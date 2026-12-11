@@ -9,7 +9,14 @@ if (!file) {
   console.error('usage: fake-requests <file>');
   process.exit(2);
 }
-const { requests, errors } = collectRequests(readFileSync(file, 'utf8'));
+let input;
+try {
+  input = readFileSync(file, 'utf8');
+} catch (error) {
+  console.error(`error: cannot read ${JSON.stringify(file)} (${error.code})`);
+  process.exit(2);
+}
+const { requests, errors } = collectRequests(input);
 for (const { line, message } of errors) console.error(`error: line ${line}: ${message}`);
 for (const r of requests) console.log(formatRequest(r));
 const cs = conflicts(requests);

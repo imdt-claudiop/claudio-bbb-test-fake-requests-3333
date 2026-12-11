@@ -20,7 +20,7 @@ function runCli(t, lines) {
   const dir = mkdtempSync(join(tmpdir(), 'fake-requests-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const file = join(dir, 'requests.txt');
-  writeFileSync(file, lines.join('\n'));
+  if (lines !== undefined) writeFileSync(file, lines.join('\n'));
   const { status, stdout, stderr, error } = spawnSync(process.execPath, [cli, file], { encoding: 'utf8' });
   assert.ifError(error);
   return { status, stdout, stderr };
@@ -45,4 +45,11 @@ test('exits with 0 on valid input without conflicts', (t) => {
   assert.deepEqual(runCli(t, [sync]), {
     status: 0, stdout: '2026-01-15 14:00 (30 min) Sync - ana\n', stderr: '',
   });
+});
+
+test('reports a missing input file as an input error', (t) => {
+  const { status, stdout, stderr } = runCli(t);
+  assert.equal(status, 2);
+  assert.equal(stdout, '');
+  assert.match(stderr, /^error: cannot read .*requests\.txt.*ENOENT[^\n]*\n$/);
 });
