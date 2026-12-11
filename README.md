@@ -12,7 +12,7 @@ One request per line, fields separated by `|`:
 Team sync | 2026-01-15 14:00 | 30 | ana, bruno
 ```
 
-title, start time (UTC), duration in minutes, and a comma separated list of attendes.
+title, start time (UTC), duration in minutes, and a comma-separated list with at least one attendee.
 
 ## Usage
 
@@ -20,7 +20,8 @@ title, start time (UTC), duration in minutes, and a comma separated list of atte
 npx fake-requests requests.txt
 ```
 
-Prints every request and every conflict. Exits with 1 when there is at least one conflict.
+Prints valid requests and conflicts. Requests without attendees are skipped with a warning on
+standard error. Exits with 1 when there is at least one conflict.
 
 ## Development
 

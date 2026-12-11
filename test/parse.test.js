@@ -20,3 +20,27 @@ test('parses many and skips junk', () => {
   const rs = parseRequests('a | 2026-01-15 14:00 | 30 | ana\n\njunk\nb | 2026-01-15 15:00 | 15 | bruno');
   assert.equal(rs.length, 2);
 });
+
+test('rejects requests without attendees', () => {
+  const request = 'Rev | 2026-01-15 14:00 | 30';
+  for (const suffix of ['', ' | ', ' | , , ']) {
+    assert.throws(() => parseRequest(request + suffix), {
+      name: 'Error',
+      message: 'missing attendees: "Rev"',
+    });
+  }
+});
+
+test('warns about a request without attendees and keeps parsing', (t) => {
+  const warn = t.mock.method(console, 'warn', () => {});
+  const requests = parseRequests([
+    'First | 2026-01-15 14:00 | 30 | ana',
+    'Rev | 2026-01-15 14:00 | 30',
+    'Last | 2026-01-15 15:00 | 15 | bruno',
+  ].join('\n'));
+
+  assert.deepEqual(requests.map(({ title }) => title), ['First', 'Last']);
+  assert.deepEqual(warn.mock.calls.map(({ arguments: args }) => args), [
+    ['missing attendees: "Rev"'],
+  ]);
+});
