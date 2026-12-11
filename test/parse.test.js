@@ -26,6 +26,7 @@ test('rejects requests without attendees', () => {
   for (const suffix of ['', ' | ', ' | , , ']) {
     assert.throws(() => parseRequest(request + suffix), {
       name: 'Error',
+      code: 'MISSING_ATTENDEES',
       message: 'missing attendees: "Rev"',
     });
   }
@@ -43,4 +44,20 @@ test('warns about a request without attendees and keeps parsing', (t) => {
   assert.deepEqual(warn.mock.calls.map(({ arguments: args }) => args), [
     ['missing attendees: "Rev"'],
   ]);
+});
+
+test('propagates unexpected parser errors', (t) => {
+  const split = String.prototype.split;
+  const failure = new Error('unexpected parser error');
+  t.mock.method(String.prototype, 'split', function (separator, limit) {
+    if (separator === ',' && String(this) === 'ana') throw failure;
+    return split.call(this, separator, limit);
+  });
+  const warn = t.mock.method(console, 'warn', () => {});
+
+  assert.throws(
+    () => parseRequests('Rev | 2026-01-15 14:00 | 30 | ana'),
+    (error) => error === failure,
+  );
+  assert.equal(warn.mock.callCount(), 0);
 });

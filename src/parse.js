@@ -1,3 +1,5 @@
+const MISSING_ATTENDEES = 'MISSING_ATTENDEES';
+
 // Parses a request line like "Team sync | 2026-01-15 14:00 | 30 | ana, bruno".
 // Returns { title, start, minutes, attendees } or null when the line is not a request.
 // Throws when an otherwise valid request has no attendees.
@@ -11,7 +13,11 @@ export function parseRequest(line) {
   const mins = Number(minutes);
   if (!Number.isInteger(mins) || mins <= 0) return null;
   const attendees = people.split(',').map((p) => p.trim()).filter(Boolean);
-  if (attendees.length === 0) throw new Error(`missing attendees: "${title}"`);
+  if (attendees.length === 0) {
+    const error = new Error(`missing attendees: "${title}"`);
+    error.code = MISSING_ATTENDEES;
+    throw error;
+  }
   return { title, start, minutes: mins, attendees };
 }
 
@@ -22,6 +28,7 @@ export function parseRequests(text) {
       const request = parseRequest(line);
       if (request) requests.push(request);
     } catch (err) {
+      if (err?.code !== MISSING_ATTENDEES) throw err;
       console.warn(err.message);
     }
   }
