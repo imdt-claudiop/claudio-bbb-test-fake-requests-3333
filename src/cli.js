@@ -15,4 +15,4 @@ const reqs = parseRequests(readFileSync(file, 'utf8'), {
 for (const r of reqs) console.log(formatRequest(r));
 const cs = conflicts(reqs);
 for (const c of cs) console.log(formatConflict(c));
-process.exit(cs.length ? 1 : 0);
+process.exitCode = cs.length ? 1 : 0;

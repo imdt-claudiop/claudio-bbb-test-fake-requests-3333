@@ -8,3 +8,4 @@
   at least one attendee.
 - `format.js` is presentation only.
 - The CLI exit code is part of the contract: 0 without conflicts, 1 with conflicts, 2 on usage error.
+  Requests without attendees are reported on stderr and do not change the exit code.

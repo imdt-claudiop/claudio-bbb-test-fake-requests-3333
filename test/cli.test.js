@@ -30,8 +30,9 @@ test('reports and skips a request without attendees', (t) => {
 
 test('reports missing attendees and exits with status 1 for overlapping requests', (t) => {
   const review = 'Review | 2026-01-15 14:15 | 30 | ana';
-  const { status, stderr } = runCli(t, [rejected, planning, review]);
+  const { status, stdout, stderr } = runCli(t, [rejected, planning, review]);
 
   assert.equal(stderr.trim(), rejectionMessage);
+  assert.match(stdout, /^conflict: "Planning" x "Review" \(ana\)$/m);
   assert.equal(status, 1);
 });
