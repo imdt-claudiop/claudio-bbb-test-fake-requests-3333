@@ -24,7 +24,9 @@ Prints every request and every conflict. Exits with 1 when there is at least one
 
 ## Development
 
-```
+Use Node.js 22 to run the same checks as CI.
+
+```sh
 npm ci
 npm run lint
 npm test
@@ -32,13 +34,7 @@ npm test
 
 ## Contributing
 
-Use Node.js 22 and run the same checks as CI:
-
-```sh
-npm ci
-npm run lint
-npm test
-```
+Before opening a pull request, run the checks in [Development](#development).
 
 Create a branch from `main`, commit your changes, and push your branch to GitHub. Open a pull
 request against `main`. CI runs lint and tests on the pull request.
