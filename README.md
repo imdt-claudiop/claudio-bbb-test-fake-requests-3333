@@ -24,6 +24,8 @@ Prints every request and every conflict. Exits with 1 when there is at least one
 
 ## Development
 
+Use Node.js 22 to run the same checks as CI.
+
 ```
 npm ci
 npm run lint
@@ -32,12 +34,5 @@ npm test
 
 ## Como contribuir
 
-1. Install dependencies and run the same checks as CI with Node.js 22:
-
-   ```sh
-   npm ci
-   npm run lint
-   npm test
-   ```
-
-2. Create a branch from `main` in this repository or in your fork. Commit and push your changes, then open a pull request targeting this repository's `main` branch.
+1. Create a branch from `main` in this repository or in your fork, then make your changes.
+2. Run the checks in [Development](#development). Once they pass, commit and push your changes, then open a pull request targeting this repository's `main` branch.
