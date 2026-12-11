@@ -1,3 +1,10 @@
+export class MissingAttendeesError extends Error {
+  constructor(title) {
+    super(`request "${title}": no attendees (at least one is required)`);
+    this.name = 'MissingAttendeesError';
+  }
+}
+
 // Parses a request line like "Team sync | 2026-01-15 14:00 | 30 | ana, bruno".
 // Returns { title, start, minutes, attendees } or null when the line is not a request.
 export function parseRequest(line) {
@@ -10,9 +17,19 @@ export function parseRequest(line) {
   const mins = Number(minutes);
   if (!Number.isInteger(mins) || mins <= 0) return null;
   const attendees = people.split(',').map((p) => p.trim()).filter(Boolean);
+  if (attendees.length === 0) throw new MissingAttendeesError(title);
   return { title, start, minutes: mins, attendees };
 }
 
 export function parseRequests(text) {
-  return String(text).split('\n').map(parseRequest).filter(Boolean);
+  return String(text).split('\n').map((line, index) => {
+    try {
+      return parseRequest(line);
+    } catch (error) {
+      if (error instanceof MissingAttendeesError) {
+        error.message = `line ${index + 1}: ${error.message}`;
+      }
+      throw error;
+    }
+  }).filter(Boolean);
 }

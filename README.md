@@ -14,6 +14,8 @@ Team sync | 2026-01-15 14:00 | 30 | ana, bruno
 
 title, start time (UTC), duration in minutes, and a comma separated list of attendes.
 
+At least one attendee is required; a request without attendees is refused with an error.
+
 ## Usage
 
 ```
