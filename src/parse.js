@@ -21,6 +21,7 @@ export function parseRequest(line) {
   return result === MISSING_ATTENDEES ? null : result;
 }
 
+// Reports missing attendees in errors and silently skips other invalid lines.
 export function parseRequestsDetailed(text) {
   const requests = [];
   const errors = [];
