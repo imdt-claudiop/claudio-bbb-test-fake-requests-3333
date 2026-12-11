@@ -1,7 +1,11 @@
 # Design notes
 
-- `parse.js` turns text into request objects. Bad lines are skipped, never fatal.
+- `parse.js` turns text into request objects and ignores lines that are not requests. A request
+  without attendees raises a `ParseError`. In a batch, `parseRequests` throws the first error
+  with its 1-based line number, and `collectRequests` returns valid requests alongside all
+  diagnostics with their line numbers.
 - `schedule.js` holds the conflict rules: two requests conflict when they overlap in time and share
   at least one attendee.
 - `format.js` is presentation only.
-- The CLI exit code is part of the contract: 0 without conflicts, 1 with conflicts, 2 on usage error.
+- The CLI exits with 0 for clean input without conflicts, 1 for conflicts only, and 2 for usage
+  or input errors. When input errors and conflicts coexist, status 2 takes precedence.

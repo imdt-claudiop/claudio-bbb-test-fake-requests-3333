@@ -1,3 +1,11 @@
+export class ParseError extends Error {
+  constructor(message, line) {
+    super(message);
+    this.name = 'ParseError';
+    this.line = line;
+  }
+}
+
 // Parses a request line like "Team sync | 2026-01-15 14:00 | 30 | ana, bruno".
 // Returns { title, start, minutes, attendees } or null when the line is not a request.
 export function parseRequest(line) {
@@ -10,9 +18,33 @@ export function parseRequest(line) {
   const mins = Number(minutes);
   if (!Number.isInteger(mins) || mins <= 0) return null;
   const attendees = people.split(',').map((p) => p.trim()).filter(Boolean);
+  if (attendees.length === 0) {
+    throw new ParseError(`request "${title}" has no attendees (at least one is required)`);
+  }
   return { title, start, minutes: mins, attendees };
 }
 
 export function parseRequests(text) {
-  return String(text).split('\n').map(parseRequest).filter(Boolean);
+  const { requests, errors } = collectRequests(text);
+  if (errors.length > 0) {
+    const { line, message } = errors[0];
+    throw new ParseError(message, line);
+  }
+  return requests;
+}
+
+export function collectRequests(text) {
+  const requests = [];
+  const errors = [];
+  const lines = String(text).split('\n');
+  for (const [index, line] of lines.entries()) {
+    try {
+      const request = parseRequest(line);
+      if (request) requests.push(request);
+    } catch (error) {
+      if (!(error instanceof ParseError)) throw error;
+      errors.push({ line: index + 1, message: error.message });
+    }
+  }
+  return { requests, errors };
 }
