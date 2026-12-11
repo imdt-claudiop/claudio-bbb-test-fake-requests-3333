@@ -29,3 +29,18 @@ npm ci
 npm run lint
 npm test
 ```
+
+## Como contribuir
+
+Use o Node.js 22, a mesma versão do CI. Na raiz do repositório, instale as
+dependências, rode o lint e execute os testes:
+
+```sh
+npm ci
+npm run lint
+npm test
+```
+
+Crie uma branch a partir da `main`, faça o commit das suas alterações e envie
+sua branch para o GitHub. Abra o pull request com a `main` como branch de destino.
+O CI roda o lint e os testes no pull request.
