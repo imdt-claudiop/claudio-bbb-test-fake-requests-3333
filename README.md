@@ -33,5 +33,5 @@ npm test
 ## Como contribuir
 
 Siga a seção [Development](#development) para instalar as dependências e rodar o lint e os testes antes de abrir o PR.
-Crie uma branch a partir de `main`, faça o commit, envie a branch e abra o PR com destino à `main`.
+Crie uma branch a partir de `main` e faça o commit. Se você tiver permissão de escrita, envie a branch ao repositório. Caso contrário, envie-a ao seu fork. Abra o PR a partir da branch enviada, com destino à `main`.
 O CI roda o lint e os testes no PR.
