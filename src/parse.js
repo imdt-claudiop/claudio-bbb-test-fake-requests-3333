@@ -12,7 +12,7 @@ export function parseRequest(line, reportError) {
   if (!Number.isInteger(mins) || mins <= 0) return null;
   const attendees = people.split(',').map((p) => p.trim()).filter(Boolean);
   if (attendees.length === 0) {
-    reportError?.(`${title || 'Meeting request'}: at least one attendee is required.`);
+    if (typeof reportError === 'function') reportError(`${title || 'Meeting request'}: at least one attendee is required.`);
     return null;
   }
   return { title, start, minutes: mins, attendees };

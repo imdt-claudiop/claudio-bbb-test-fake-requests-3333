@@ -22,6 +22,7 @@ test('parses many and skips junk', () => {
 });
 
 test('rejects requests without attendees and reports why', () => {
+  assert.deepEqual(['Team sync | 2026-01-15 14:00 | 30'].map(parseRequest), [null]);
   const request = 'Team sync | 2026-01-15 14:00 | 30';
   for (const suffix of ['', ' |   ', ' | , , ']) {
     const errors = [];
