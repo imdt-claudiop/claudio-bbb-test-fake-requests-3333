@@ -22,6 +22,14 @@ npx fake-requests requests.txt
 
 Prints every request and every conflict. Exits with 1 when there is at least one conflict.
 
+## Como contribuir
+
+Use o Node.js 22 e siga os comandos em [Development](#development) para instalar as
+dependências, rodar o lint e executar os testes. O CI executa os mesmos comandos.
+
+Crie uma branch a partir da `main`, faça commits pequenos e abra um pull request
+com a `main` como branch de destino.
+
 ## Development
 
 ```
