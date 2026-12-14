@@ -16,7 +16,7 @@ title, start time (UTC), duration in minutes, and a comma separated list of atte
 
 At least one attendee is required. A request without attendees is refused and skipped, and the CLI
 prints a message such as `line 3: rejected "Solo": no attendees (at least one is required)` on
-stderr. Refused requests do not change the exit code.
+stderr. Refused requests do not change the exit code. The library follows the same rule: `parseRequest` returns `null` and `parseRequests` drops a request without attendees, while `parseRequestsDetailed` also lists the refusals.
 
 ## Usage
 
