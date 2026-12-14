@@ -7,7 +7,7 @@ const reqs = parseRequests([
   'Sync | 2026-01-15 14:00 | 60 | ana, bruno',
   'Review | 2026-01-15 14:30 | 30 | bruno, carla',
   'Lunch | 2026-01-15 16:00 | 60 | ana',
-].join('\n'));
+].join('\n')).requests;
 
 test('finds overlapping requests with a shared attendee', () => {
   assert.deepEqual(conflicts(reqs), [{ a: 'Sync', b: 'Review', shared: ['bruno'] }]);
