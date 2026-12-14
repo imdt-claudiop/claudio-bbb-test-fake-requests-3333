@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRequest, parseRequests } from '../src/parse.js';
+import { parseRequest, parseRequests, parseRequestsDetailed } from '../src/parse.js';
 
 test('parses a full line', () => {
   const r = parseRequest('Team sync | 2026-01-15 14:00 | 30 | ana, bruno');
@@ -19,4 +19,25 @@ test('rejects bad lines', () => {
 test('parses many and skips junk', () => {
   const rs = parseRequests('a | 2026-01-15 14:00 | 30 | ana\n\njunk\nb | 2026-01-15 15:00 | 15 | bruno');
   assert.equal(rs.length, 2);
+});
+
+test('rejects a request without attendees', () => {
+  assert.equal(parseRequest('Solo | 2026-01-15 14:00 | 30'), null);
+  assert.equal(parseRequest('Solo | 2026-01-15 14:00 | 30 |'), null);
+  assert.equal(parseRequest('Solo | 2026-01-15 14:00 | 30 | , ,'), null);
+});
+
+test('reports requests refused for missing attendees', () => {
+  const { requests, refusals } = parseRequestsDetailed([
+    'a | 2026-01-15 14:00 | 30 | ana',
+    '',
+    'Solo | 2026-01-15 15:00 | 30 |',
+    'junk',
+    'b | 2026-01-15 16:00 | 30',
+  ].join('\n'));
+  assert.equal(requests.length, 1);
+  assert.deepEqual(refusals, [
+    { line: 3, title: 'Solo', reason: 'missing attendees' },
+    { line: 5, title: 'b', reason: 'missing attendees' },
+  ]);
 });

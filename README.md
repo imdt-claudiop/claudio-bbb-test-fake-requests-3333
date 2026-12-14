@@ -14,6 +14,10 @@ Team sync | 2026-01-15 14:00 | 30 | ana, bruno
 
 title, start time (UTC), duration in minutes, and a comma separated list of attendes.
 
+At least one attendee is required. A request without attendees is refused and skipped, and the CLI
+prints a message such as `line 3: rejected "Solo": no attendees (at least one is required)` on
+stderr. Refused requests do not change the exit code.
+
 ## Usage
 
 ```
