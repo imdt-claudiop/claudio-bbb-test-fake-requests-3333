@@ -17,7 +17,8 @@ export function parseRequestDetailed(line) {
   return { request: { title, start, minutes: mins, attendees } };
 }
 
-// Returns { title, start, minutes, attendees } or null when the line is not a request.
+// Returns { title, start, minutes, attendees }, or null when the line is not a request or is a
+// request without attendees (use parseRequestsWithErrors to get the reason).
 export function parseRequest(line) {
   return parseRequestDetailed(line).request ?? null;
 }
@@ -35,6 +36,8 @@ export function parseRequestsWithErrors(text) {
   return { requests, errors };
 }
 
+// Returns only the valid requests. Requests without attendees are left out; parseRequestsWithErrors
+// reports them with their line number.
 export function parseRequests(text) {
   return parseRequestsWithErrors(text).requests;
 }

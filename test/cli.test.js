@@ -4,8 +4,9 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const cli = new URL('../src/cli.js', import.meta.url).pathname;
+const cli = fileURLToPath(new URL('../src/cli.js', import.meta.url));
 
 function run(text) {
   const file = join(mkdtempSync(join(tmpdir(), 'fr-')), 'requests.txt');
@@ -17,7 +18,7 @@ test('cli reports a request without attendees on stderr and keeps exit code 0', 
   const r = run('junk\na | 2026-01-15 14:00 | 30 | ana\nb | 2026-01-15 15:00 | 30\n');
   assert.equal(r.status, 0);
   assert.equal(r.stderr, 'line 3: missing attendee: a request needs at least one attendee\n');
-  assert.match(r.stdout, /a$/m);
+  assert.equal(r.stdout, '2026-01-15 14:00 (30 min) a - ana\n');
   assert.doesNotMatch(r.stdout, /nobody/);
 });
 
