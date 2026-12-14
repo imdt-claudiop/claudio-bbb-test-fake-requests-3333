@@ -27,8 +27,9 @@ Prints every request and every conflict. Exits with 1 when there is at least one
 Use o Node.js 22 e siga os comandos em [Development](#development) para instalar as
 dependências, rodar o lint e executar os testes. O CI executa os mesmos comandos.
 
-Crie uma branch a partir da `main`, faça commits pequenos e abra um pull request
-com a `main` como branch de destino.
+Crie uma branch a partir da `main` e faça commits pequenos. Envie a branch ao
+GitHub (para um fork se você não tiver permissão de escrita no repositório
+original) e abra um pull request dessa branch para a `main` do repositório original.
 
 ## Development
 
