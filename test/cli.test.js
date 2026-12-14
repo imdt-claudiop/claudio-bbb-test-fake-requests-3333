@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -8,9 +8,14 @@ import { spawnSync } from 'node:child_process';
 const cli = new URL('../src/cli.js', import.meta.url).pathname;
 
 function run(text) {
-  const file = join(mkdtempSync(join(tmpdir(), 'fake-requests-')), 'requests.txt');
-  writeFileSync(file, text);
-  return spawnSync(process.execPath, [cli, file], { encoding: 'utf8' });
+  const dir = mkdtempSync(join(tmpdir(), 'fake-requests-'));
+  try {
+    const file = join(dir, 'requests.txt');
+    writeFileSync(file, text);
+    return spawnSync(process.execPath, [cli, file], { encoding: 'utf8' });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 test('refused requests are reported on stderr and skipped on stdout', () => {
