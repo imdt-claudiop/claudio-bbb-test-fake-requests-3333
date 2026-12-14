@@ -29,3 +29,11 @@ npm ci
 npm run lint
 npm test
 ```
+
+## Como contribuir
+
+1. Crie uma branch a partir da `main`. Use Node.js 22, a mesma versão do CI, e rode
+   `npm ci` para instalar as dependências.
+2. Depois de fazer suas alterações, rode `npm run lint` e `npm test`. Se ambos passarem,
+   faça o commit e envie a branch para o GitHub. Abra um PR com base na `main` e espere
+   o check `ci / check` ficar verde.
