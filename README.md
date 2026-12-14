@@ -36,6 +36,7 @@ Run the checks locally before opening a pull request. They are the same ones CI 
 
 To open a pull request:
 
-1. Create a branch from `main`.
-2. Push it and open the pull request against `main`.
-3. Wait for CI (`npm run lint` and `npm test`) to pass.
+1. Create a branch from `main` (from a fork if you do not have write access to this repository).
+2. Make your change, run the checks above, and commit.
+3. Push the branch and open the pull request against `main`.
+4. Wait for CI (`npm run lint` and `npm test`) to pass.
