@@ -12,7 +12,7 @@ One request per line, fields separated by `|`:
 Team sync | 2026-01-15 14:00 | 30 | ana, bruno
 ```
 
-title, start time (UTC), duration in minutes, and a comma separated list of attendes.
+title, start time (UTC), duration in minutes, and a comma separated list of attendes. Lines that are not requests are skipped, except a request without attendees, which is rejected with a `line N: missing attendee: ...` message on stderr (the exit code does not change).
 
 ## Usage
 
