@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,8 +52,9 @@ test('onReject fires only for missing attendees', () => {
   assert.deepEqual(rejected, [[4, 'Sync | 2026-01-15 15:00 | 60', 'missing attendees', 'Sync']]);
 });
 
-test('CLI prints the refusal on stderr and keeps the exit code contract', () => {
+test('CLI prints the refusal on stderr and keeps the exit code contract', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'fr-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
   const file = join(dir, 'r.txt');
   writeFileSync(file, 'ok | 2026-01-15 14:00 | 30 | ana\nSync | 2026-01-15 15:00 | 60\n');
   const r = spawnSync(process.execPath, [fileURLToPath(new URL('../src/cli.js', import.meta.url)), file], { encoding: 'utf8' });
