@@ -40,7 +40,7 @@ npm run lint
 npm test
 ```
 
-O CLI sai com código 1 quando imprime ao menos uma linha de conflito entre pedidos; isso é esperado. Um código 1 sem nenhuma linha de conflito (por exemplo, erro ao ler o arquivo) é falha real.
+O CLI retorna código 1 quando detecta conflitos entre pedidos, e também pode retornar 1 por erro de leitura do arquivo. Confira as mensagens exibidas (a saída pode vir truncada em pipe) para saber qual dos dois casos ocorreu.
 
 Para propor uma mudança:
 
