@@ -1,6 +1,5 @@
 // Parses a request line like "Team sync | 2026-01-15 14:00 | 30 | ana, bruno".
-// Returns { title, start, minutes, attendees } or null when the line is not a request.
-export function parseRequest(line) {
+function parseRequestResult(line) {
   const parts = String(line).split('|').map((p) => p.trim());
   if (parts.length < 3) return null;
   const [title, when, minutes, people = ''] = parts;
@@ -10,9 +9,30 @@ export function parseRequest(line) {
   const mins = Number(minutes);
   if (!Number.isInteger(mins) || mins <= 0) return null;
   const attendees = people.split(',').map((p) => p.trim()).filter(Boolean);
-  return { title, start, minutes: mins, attendees };
+  if (!attendees.length) return { error: `missing attendees (${title})` };
+  return { request: { title, start, minutes: mins, attendees } };
+}
+
+// Returns a request or null when the line is invalid.
+export function parseRequest(line) {
+  return parseRequestResult(line)?.request ?? null;
 }
 
 export function parseRequests(text) {
-  return String(text).split('\n').map(parseRequest).filter(Boolean);
+  return parseRequestsWithErrors(text).requests;
+}
+
+export function parseRequestsWithErrors(text) {
+  const requests = [];
+  const errors = [];
+  for (const [index, line] of String(text).split('\n').entries()) {
+    const result = parseRequestResult(line);
+    if (!result) continue;
+    if (result.request) {
+      requests.push(result.request);
+    } else {
+      errors.push({ line: index + 1, message: result.error });
+    }
+  }
+  return { requests, errors };
 }
