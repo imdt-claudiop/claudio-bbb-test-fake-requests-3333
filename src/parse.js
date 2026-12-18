@@ -1,17 +1,14 @@
 // Parses a request line like "Team sync | 2026-01-15 14:00 | 30 | ana, bruno".
-// Error messages are in Portuguese and every problem found on a line is reported.
-const NAME_RE = /^[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N} ._'@-]*$/u;
-
+// Only the date and the duration are validated; their error messages are in Portuguese.
 // Returns { ok: true, erros: [], request } or { ok: false, erros: [string, ...] }.
+// A line with fewer than 3 fields is dropped silently: ok false with no errors.
 export function validateRequest(line) {
   const parts = String(line).split('|').map((p) => p.trim());
   if (parts.length < 3) {
-    return { ok: false, erros: ['campos insuficientes: esperado título | data | duração | participantes'] };
+    return { ok: false, erros: [] };
   }
   const [title, when, minutes, people = ''] = parts;
   const erros = [];
-
-  if (title === '') erros.push('título não pode ser vazio');
 
   let start = null;
   if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(when)) {
@@ -35,22 +32,7 @@ export function validateRequest(line) {
     mins = Number(minutes);
   }
 
-  const attendees = [];
-  if (people !== '') {
-    people.split(',').map((p) => p.trim()).forEach((name, i) => {
-      if (name === '') {
-        erros.push(`participantes: item vazio na posição ${i + 1}`);
-      } else if (!NAME_RE.test(name)) {
-        erros.push(`participante inválido: '${name}' (use letras, números, espaço e . _ ' @ -)`);
-      } else {
-        attendees.push(name);
-      }
-    });
-  }
-
-  if (parts.length > 4) {
-    erros.push('campos demais: esperado título | data | duração | participantes');
-  }
+  const attendees = people.split(',').map((a) => a.trim()).filter(Boolean);
 
   if (erros.length) return { ok: false, erros };
   return { ok: true, erros: [], request: { title, start, minutes: mins, attendees } };
@@ -70,7 +52,7 @@ export function parseRequestsDetailed(text) {
     if (line.trim() === '') return;
     const r = validateRequest(line);
     if (r.ok) requests.push(r.request);
-    else erros.push({ linha: i + 1, mensagens: r.erros });
+    else if (r.erros.length) erros.push({ linha: i + 1, mensagens: r.erros });
   });
   return { requests, erros };
 }

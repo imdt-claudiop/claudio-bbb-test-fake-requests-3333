@@ -14,10 +14,10 @@ Team sync | 2026-01-15 14:00 | 30 | ana, bruno
 
 title, start time (UTC), duration in minutes, and a comma separated list of attendees (optional).
 
-Rules: the title cannot be empty; the date must be a real `YYYY-MM-DD HH:MM`; the duration is whole
-minutes (digits only) greater than zero; attendee names may contain letters, digits, spaces and
-`. _ ' @ -`, with no empty items; at most 4 fields. Invalid lines are skipped and reported on stderr
-as `linha N: <mensagem em português>`; this does not change the exit code.
+Rules: the date must be a real `YYYY-MM-DD HH:MM`, and the duration is whole minutes (digits only)
+greater than zero. Lines with an invalid date or duration are skipped and reported on stderr as
+`linha N: <mensagem em português>`; this does not change the exit code. A line with fewer than 3
+fields is skipped without any message. The other fields are not validated.
 
 ## Usage
 
