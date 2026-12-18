@@ -29,7 +29,7 @@ export function parseRequests(text, onReject) {
   String(text).split('\n').forEach((line, i) => {
     const r = readRequest(line);
     if (r.request) out.push(r.request);
-    else if (r.reason === 'missing attendees' && onReject) onReject(i + 1, line, r.reason, r.title);
+    else if (r.reason === 'missing attendees' && typeof onReject === 'function') onReject(i + 1, line, r.reason, r.title);
   });
   return out;
 }

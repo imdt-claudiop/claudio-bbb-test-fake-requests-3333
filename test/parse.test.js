@@ -68,3 +68,8 @@ test('skips a line without attendees when no callback is given', () => {
   const rs = parseRequests('Sync | 2026-01-15 15:00 | 60\nok | 2026-01-15 14:00 | 30 | ana');
   assert.deepEqual(rs.map((r) => r.title), ['ok']);
 });
+
+test('parseRequests ignores a non-function second argument (Array#map passes the index)', () => {
+  const s = 'Sync | 2026-01-15 15:00 | 60';
+  assert.deepEqual([s, s].map(parseRequests), [[], []]);
+});
