@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -12,11 +13,16 @@ const input = [
 ];
 const missingAttendeeError = 'error on line 3: missing attendees: provide at least one name in the fourth field\n';
 
-function runCli(t, lines) {
+function writeRequests(t, lines) {
   const directory = mkdtempSync(join(tmpdir(), 'fake-requests-'));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const file = join(directory, 'requests.txt');
   writeFileSync(file, lines.join('\n'));
+  return file;
+}
+
+function runCli(t, lines) {
+  const file = writeRequests(t, lines);
   return spawnSync(process.execPath, ['src/cli.js', file], { encoding: 'utf8' });
 }
 
@@ -39,4 +45,30 @@ test('reports a request without attendees and exits with 1 for a conflict', (t) 
     '',
   ].join('\n'));
   assert.equal(result.stderr, missingAttendeeError);
+});
+
+test('flushes all missing-attendee diagnostics through a pipe', { timeout: 10000 }, async (t) => {
+  const count = 2000;
+  const file = writeRequests(t, [input[0], ...Array(count).fill(input[2])]);
+  const child = spawn(process.execPath, ['src/cli.js', file], { stdio: ['ignore', 'pipe', 'pipe'] });
+  t.after(() => child.kill());
+
+  let stdout = '';
+  let stderr = '';
+  child.stderr.setEncoding('utf8').on('data', (chunk) => { stderr += chunk; });
+  child.stderr.pause();
+  // The CLI prints valid requests after it has queued all diagnostics.
+  child.stdout.setEncoding('utf8').on('data', (chunk) => {
+    stdout += chunk;
+    child.stderr.resume();
+  });
+
+  const [status] = await once(child, 'close');
+  assert.equal(status, 0);
+  assert.equal(stdout, '2026-01-15 14:00 (30 min) Sync - ana\n');
+  const expected = Array.from({ length: count }, (_, index) =>
+    missingAttendeeError.replace('line 3:', `line ${index + 2}:`));
+  const diagnostics = stderr.match(/[^\n]*\n|[^\n]+$/g);
+  assert.equal(diagnostics?.length, count);
+  assert.deepEqual(diagnostics, expected);
 });

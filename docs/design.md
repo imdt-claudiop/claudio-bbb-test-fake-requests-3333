@@ -1,8 +1,8 @@
 # Design notes
 
 - `parse.js` turns text into request objects and requires at least one attendee per request.
-  The CLI reports otherwise valid requests with no attendees on stderr, using the original line
-  number. Other invalid lines are skipped silently.
+  The CLI reports a missing-attendee diagnostic on stderr, with the original line number, only
+  when the line passes all other parser checks. Lines rejected by those checks are skipped silently.
 - `schedule.js` holds the conflict rules: two requests conflict when they overlap in time and share
   at least one attendee.
 - `format.js` is presentation only.
