@@ -12,8 +12,8 @@ test('parses a full line', () => {
 
 test('rejects bad lines', () => {
   assert.equal(parseRequest('nope'), null);
-  assert.equal(parseRequest('x | not a date | 30'), null);
-  assert.equal(parseRequest('x | 2026-01-15 14:00 | -5'), null);
+  assert.equal(parseRequest('x | not a date | 30 | ana'), null);
+  assert.equal(parseRequest('x | 2026-01-15 14:00 | -5 | ana'), null);
 });
 
 test('parses many and skips junk', () => {
@@ -39,9 +39,9 @@ test('reports missing attendees with the original line number and title', () => 
   const input = [
     'Solo | 2026-01-15 14:00 | 30',
     '',
-    'Bad date | not a date | 30',
+    'Bad date | not a date | 30 | ana',
     'Empty | 2026-01-15 14:00 | 30 | ',
-    'Bad duration | 2026-01-15 14:00 | -5',
+    'Bad duration | 2026-01-15 14:00 | -5 | ana',
     'Commas | 2026-01-15 14:00 | 30 | , ,',
     valid,
   ].join('\n');
