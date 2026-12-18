@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
-const cli = new URL('../src/cli.js', import.meta.url).pathname;
+const cli = fileURLToPath(new URL('../src/cli.js', import.meta.url));
 
 function run(lines) {
   const dir = mkdtempSync(join(tmpdir(), 'fake-requests-'));
