@@ -4,8 +4,9 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const cli = new URL('../src/cli.js', import.meta.url).pathname;
+const cli = fileURLToPath(new URL('../src/cli.js', import.meta.url));
 
 function run(content) {
   const dir = mkdtempSync(join(tmpdir(), 'fake-requests-'));
