@@ -12,7 +12,7 @@ export function parseRequest(line, onReject) {
   const attendees = people.split(',').map((p) => p.trim()).filter(Boolean);
   if (attendees.length === 0) {
     if (typeof onReject === 'function') {
-      onReject('falta participante: informe ao menos um nome no quarto campo');
+      onReject('missing attendees: provide at least one name in the fourth field');
     }
     return null;
   }
@@ -23,7 +23,9 @@ export function parseRequests(text, onReject) {
   const requests = [];
   const lines = String(text).split('\n');
   for (const [index, line] of lines.entries()) {
-    const request = parseRequest(line, (message) => onReject?.(index + 1, message));
+    const request = parseRequest(line, (message) => {
+      if (typeof onReject === 'function') onReject(index + 1, message);
+    });
     if (request) requests.push(request);
   }
   return requests;

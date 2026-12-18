@@ -10,7 +10,7 @@ test('parses a full line', () => {
   assert.equal(r.start.toISOString(), '2026-01-15T14:00:00.000Z');
 });
 
-const missingAttendeeMessage = 'falta participante: informe ao menos um nome no quarto campo';
+const missingAttendeeMessage = 'missing attendees: provide at least one name in the fourth field';
 
 test('rejects bad lines without reporting missing attendees', () => {
   const onReject = () => assert.fail('Unexpected rejection message');
@@ -52,4 +52,5 @@ test('reports the original line number for a request without attendees', () => {
   assert.deepEqual(requests, [parseRequest(validLine)]);
   assert.deepEqual(rejections, [[4, missingAttendeeMessage]]);
   assert.deepEqual(parseRequests(text), requests);
+  assert.deepEqual([text, text].map(parseRequests), [requests, requests]);
 });

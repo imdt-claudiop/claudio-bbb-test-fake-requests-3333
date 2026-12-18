@@ -10,7 +10,7 @@ if (!file) {
   process.exit(2);
 }
 const reqs = parseRequests(readFileSync(file, 'utf8'), (line, message) => {
-  console.error(`erro na linha ${line}: ${message}`);
+  console.error(`error on line ${line}: ${message}`);
 });
 for (const r of reqs) console.log(formatRequest(r));
 const cs = conflicts(reqs);
