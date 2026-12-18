@@ -1,6 +1,15 @@
 // Validates a request line like "Team sync | 2026-01-15 14:00 | 30 | ana, bruno".
 export function validateRequest(line) {
-  const parts = String(line).split('|').map((part) => part.trim());
+  const text = String(line);
+  if (text.includes('\n')) {
+    return {
+      ok: false,
+      request: null,
+      errors: ['Informe um único pedido de reunião por linha.'],
+    };
+  }
+
+  const parts = text.split('|').map((part) => part.trim());
   if (parts.length < 3 || parts.length > 4) {
     return {
       ok: false,

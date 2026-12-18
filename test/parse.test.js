@@ -107,3 +107,15 @@ test('reports one-based line numbers while skipping blank lines and preserving v
     ],
   });
 });
+
+test('rejects multiple lines passed to the single-line parser', () => {
+  for (const newline of ['\n', '\r\n']) {
+    const line = `First${newline}Second | 2026-01-15 14:00 | 30`;
+    assert.deepEqual(validateRequest(line), {
+      ok: false,
+      request: null,
+      errors: ['Informe um único pedido de reunião por linha.'],
+    });
+    assert.equal(parseRequest(line), null);
+  }
+});
