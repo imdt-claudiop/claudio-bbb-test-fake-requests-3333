@@ -29,3 +29,21 @@ npm ci
 npm run lint
 npm test
 ```
+
+## Contributing
+
+Use Node 22, the version CI runs. Before opening a PR, run the checks from the Development section:
+
+```
+npm ci
+npm run lint
+npm test
+```
+
+CI runs the same three commands on every pull request, so they should pass locally first.
+
+To open a PR:
+
+1. Create a branch from `main`.
+2. Commit your change and push the branch.
+3. Open a pull request against `main` and reference the issue it addresses.
