@@ -29,3 +29,21 @@ npm ci
 npm run lint
 npm test
 ```
+
+## How to contribute
+
+Before opening a PR, run the same checks the CI runs (Node 22):
+
+```
+npm ci
+npm run lint
+npm test
+```
+
+`npm test` runs the tests in `test/` with the Node test runner.
+
+To open a PR:
+
+1. Create a branch from `main`.
+2. Commit your change and push the branch.
+3. Open a PR against `main`.
