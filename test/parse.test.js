@@ -17,8 +17,8 @@ test('parses a full line', () => {
 
 test('rejects bad lines', () => {
   assert.equal(parseRequest('nope'), null);
-  assert.equal(parseRequest('x | not a date | 30'), null);
-  assert.equal(parseRequest('x | 2026-01-15 14:00 | -5'), null);
+  assert.equal(parseRequest('x | not a date | 30 | ana'), null);
+  assert.equal(parseRequest('x | 2026-01-15 14:00 | -5 | ana'), null);
 });
 
 test('parses many and skips junk', () => {
@@ -45,7 +45,7 @@ test('onReject fires only for missing attendees', () => {
     '',
     'junk',
     'Sync | 2026-01-15 15:00 | 60',
-    'x | not a date | 30',
+    'x | not a date | 30 | ana',
   ].join('\n');
   const rs = parseRequests(text, (...args) => rejected.push(args));
   assert.equal(rs.length, 1);
@@ -72,4 +72,19 @@ test('skips a line without attendees when no callback is given', () => {
 test('parseRequests ignores a non-function second argument (Array#map passes the index)', () => {
   const s = 'Sync | 2026-01-15 15:00 | 60';
   assert.deepEqual([s, s].map(parseRequests), [[], []]);
+});
+
+test('CLI keeps exit code 1 for conflicts and still reports the refusal', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'fr-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const file = join(dir, 'r.txt');
+  writeFileSync(file, [
+    'Sync | 2026-01-15 14:00 | 60 | ana, bruno',
+    'Review | 2026-01-15 14:30 | 30 | bruno',
+    'Open | 2026-01-15 14:15 | 30',
+  ].join('\n'));
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL('../src/cli.js', import.meta.url)), file], { encoding: 'utf8' });
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /conflict: "Sync" x "Review" \(bruno\)/);
+  assert.equal(r.stderr.trim(), 'error: line 3: request "Open" has no attendees (skipped)');
 });
