@@ -63,3 +63,8 @@ test('CLI prints the refusal on stderr and keeps the exit code contract', (t) =>
   assert.doesNotMatch(r.stdout, /Sync/);
   assert.equal(r.stderr.trim(), 'error: line 2: request "Sync" has no attendees (skipped)');
 });
+
+test('skips a line without attendees when no callback is given', () => {
+  const rs = parseRequests('Sync | 2026-01-15 15:00 | 60\nok | 2026-01-15 14:00 | 30 | ana');
+  assert.deepEqual(rs.map((r) => r.title), ['ok']);
+});
