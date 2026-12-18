@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRequest, parseRequests } from '../src/parse.js';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { parseRequest, parseRequests, readRequest } from '../src/parse.js';
 
 test('parses a full line', () => {
   const r = parseRequest('Team sync | 2026-01-15 14:00 | 30 | ana, bruno');
@@ -19,4 +23,41 @@ test('rejects bad lines', () => {
 test('parses many and skips junk', () => {
   const rs = parseRequests('a | 2026-01-15 14:00 | 30 | ana\n\njunk\nb | 2026-01-15 15:00 | 15 | bruno');
   assert.equal(rs.length, 2);
+});
+
+test('rejects lines without attendees', () => {
+  assert.equal(parseRequest('Sync | 2026-01-15 14:00 | 60'), null);
+  assert.equal(parseRequest('Sync | 2026-01-15 14:00 | 60 | '), null);
+  assert.equal(parseRequest('Sync | 2026-01-15 14:00 | 60 | , ,'), null);
+});
+
+test('readRequest reports the title when only attendees are missing', () => {
+  assert.deepEqual(readRequest('Sync | 2026-01-15 14:00 | 60'), { reason: 'missing attendees', title: 'Sync' });
+  assert.deepEqual(readRequest('nope'), { reason: 'invalid request' });
+  assert.equal(readRequest('a | 2026-01-15 14:00 | 30 | ana').request.title, 'a');
+});
+
+test('onReject fires only for missing attendees', () => {
+  const rejected = [];
+  const text = [
+    'ok | 2026-01-15 14:00 | 30 | ana',
+    '',
+    'junk',
+    'Sync | 2026-01-15 15:00 | 60',
+    'x | not a date | 30',
+  ].join('\n');
+  const rs = parseRequests(text, (...args) => rejected.push(args));
+  assert.equal(rs.length, 1);
+  assert.deepEqual(rejected, [[4, 'Sync | 2026-01-15 15:00 | 60', 'missing attendees', 'Sync']]);
+});
+
+test('CLI prints the refusal on stderr and keeps the exit code contract', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'fr-'));
+  const file = join(dir, 'r.txt');
+  writeFileSync(file, 'ok | 2026-01-15 14:00 | 30 | ana\nSync | 2026-01-15 15:00 | 60\n');
+  const r = spawnSync(process.execPath, [new URL('../src/cli.js', import.meta.url).pathname, file], { encoding: 'utf8' });
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /ok/);
+  assert.doesNotMatch(r.stdout, /Sync/);
+  assert.equal(r.stderr.trim(), 'error: line 2: request "Sync" has no attendees (skipped)');
 });
