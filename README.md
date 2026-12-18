@@ -32,15 +32,7 @@ npm test
 
 ## How to contribute
 
-Before opening a PR, run the same checks the CI runs (Node 22):
-
-```
-npm ci
-npm run lint
-npm test
-```
-
-`npm test` runs the tests in `test/` with the Node test runner.
+Before opening a PR, run the checks in [Development](#development); they are the same ones the CI runs (Node 22). `npm test` runs the tests in `test/` with the Node test runner.
 
 To open a PR:
 
