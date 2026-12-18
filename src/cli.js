@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync } from 'node:fs';
-import { parseRequests } from './parse.js';
+import { parseRequestsDetailed } from './parse.js';
 import { conflicts } from './schedule.js';
 import { formatRequest, formatConflict } from './format.js';
 
@@ -9,8 +9,11 @@ if (!file) {
   console.error('usage: fake-requests <file>');
   process.exit(2);
 }
-const reqs = parseRequests(readFileSync(file, 'utf8'));
-for (const r of reqs) console.log(formatRequest(r));
-const cs = conflicts(reqs);
+const { requests, errors } = parseRequestsDetailed(readFileSync(file, 'utf8'));
+for (const { line, title, message } of errors) {
+  console.error(`line ${line}: "${title}": ${message}`);
+}
+for (const r of requests) console.log(formatRequest(r));
+const cs = conflicts(requests);
 for (const c of cs) console.log(formatConflict(c));
 process.exit(cs.length ? 1 : 0);

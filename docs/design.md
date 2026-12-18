@@ -1,6 +1,7 @@
 # Design notes
 
 - `parse.js` turns text into request objects. Bad lines are skipped, never fatal.
+  Requests without attendees are rejected during parsing, and the CLI reports them on stderr.
 - `schedule.js` holds the conflict rules: two requests conflict when they overlap in time and share
   at least one attendee.
 - `format.js` is presentation only.
