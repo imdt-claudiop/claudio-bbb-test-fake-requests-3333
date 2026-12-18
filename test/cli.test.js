@@ -5,6 +5,9 @@ import { once } from 'node:events';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const cliPath = fileURLToPath(new URL('../src/cli.js', import.meta.url));
 
 const input = [
   'Sync | 2026-01-15 14:00 | 30 | ana',
@@ -23,7 +26,7 @@ function writeRequests(t, lines) {
 
 function runCli(t, lines) {
   const file = writeRequests(t, lines);
-  return spawnSync(process.execPath, ['src/cli.js', file], { encoding: 'utf8' });
+  return spawnSync(process.execPath, [cliPath, file], { encoding: 'utf8' });
 }
 
 test('reports a request without attendees and prints the valid request', (t) => {
@@ -50,7 +53,7 @@ test('reports a request without attendees and exits with 1 for a conflict', (t) 
 test('flushes all missing-attendee diagnostics through a pipe', { timeout: 10000 }, async (t) => {
   const count = 2000;
   const file = writeRequests(t, [input[0], ...Array(count).fill(input[2])]);
-  const child = spawn(process.execPath, ['src/cli.js', file], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const child = spawn(process.execPath, [cliPath, file], { stdio: ['ignore', 'pipe', 'pipe'] });
   t.after(() => child.kill());
 
   let stdout = '';
