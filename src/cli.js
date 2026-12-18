@@ -16,4 +16,4 @@ for (const { line, title, message } of errors) {
 for (const r of requests) console.log(formatRequest(r));
 const cs = conflicts(requests);
 for (const c of cs) console.log(formatConflict(c));
-process.exit(cs.length ? 1 : 0);
+process.exitCode = cs.length ? 1 : 0;

@@ -20,6 +20,7 @@ export function overlaps(a, b) {
 }
 
 // Free attendees for a slot: everyone in `people` with no request overlapping it.
+// Parsed requests have attendees. A caller-supplied request with an empty list blocks nobody.
 export function freeAttendees(requests, slot, people) {
   const busy = new Set();
   for (const r of requests) {

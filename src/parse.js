@@ -1,4 +1,3 @@
-// Parses a request line like "Team sync | 2026-01-15 14:00 | 30 | ana, bruno".
 function parseLine(line) {
   const parts = String(line).split('|').map((p) => p.trim());
   if (parts.length < 3) return null;
@@ -15,6 +14,7 @@ function parseLine(line) {
   return { request: { title, start, minutes: mins, attendees } };
 }
 
+// Returns a request, or null if the line is invalid or has no attendees.
 export function parseRequest(line) {
   return parseLine(line)?.request ?? null;
 }
@@ -23,6 +23,7 @@ export function parseRequests(text) {
   return String(text).split('\n').map(parseRequest).filter(Boolean);
 }
 
+// Returns valid requests and missing-attendee errors with one-based line numbers.
 export function parseRequestsDetailed(text) {
   const requests = [];
   const errors = [];

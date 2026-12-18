@@ -13,7 +13,8 @@ Team sync | 2026-01-15 14:00 | 30 | ana, bruno
 ```
 
 title, start time (UTC), duration in minutes, and a comma separated list of attendes.
-At least one attendee is required; requests without attendees are rejected with an error.
+
+The CLI skips requests without attendees and reports the line number and reason on stderr.
 
 ## Usage
 
@@ -21,7 +22,7 @@ At least one attendee is required; requests without attendees are rejected with 
 npx fake-requests requests.txt
 ```
 
-Prints every request and every conflict. Exits with 1 when there is at least one conflict.
+Prints valid requests and conflicts. Exits with 0 without conflicts or 1 with conflicts.
 
 ## Development
 
