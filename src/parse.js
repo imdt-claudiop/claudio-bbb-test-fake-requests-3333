@@ -1,6 +1,6 @@
 // Validates a request line like "Team sync | 2026-01-15 14:00 | 30 | ana, bruno".
 export function validateRequest(line) {
-  const text = String(line);
+  const text = String(line).trim();
   if (text.includes('\n')) {
     return {
       ok: false,

@@ -119,3 +119,12 @@ test('rejects multiple lines passed to the single-line parser', () => {
     assert.equal(parseRequest(line), null);
   }
 });
+
+test('accepts a single request with surrounding line terminators', () => {
+  const expected = validateRequest(validLine);
+  assert.equal(expected.ok, true);
+  for (const line of [`${validLine}\n`, `${validLine}\r\n`, `\n${validLine}`]) {
+    assert.deepEqual(validateRequest(line), expected);
+    assert.notEqual(parseRequest(line), null);
+  }
+});
