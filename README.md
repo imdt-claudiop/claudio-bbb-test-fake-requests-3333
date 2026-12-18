@@ -16,7 +16,8 @@ title, start time (UTC), duration in minutes, and a comma separated list of atte
 
 A request without any attendee is rejected: the CLI skips it and prints
 `line <n>: missing attendee (request "<title>" has no attendees)` to stderr. The other lines are still
-processed, and the exit code is not affected.
+processed, and the exit code is not affected. As a library, `parseRequests` silently drops such a
+request, and `parseRequestsWithErrors` returns it as an error in `errors`.
 
 ## Usage
 

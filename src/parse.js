@@ -1,5 +1,7 @@
 // Parses a request line like "Team sync | 2026-01-15 14:00 | 30 | ana, bruno".
 // Returns { title, start, minutes, attendees } or null when the line is not a request.
+// This only parses the line: `attendees` may be empty. The no-attendee rule is applied by
+// parseRequests and parseRequestsWithErrors.
 export function parseRequest(line) {
   const parts = String(line).split('|').map((p) => p.trim());
   if (parts.length < 3) return null;
