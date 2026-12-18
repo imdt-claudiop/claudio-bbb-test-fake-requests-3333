@@ -29,3 +29,16 @@ npm ci
 npm run lint
 npm test
 ```
+
+## Contributing
+
+Use Node.js 22 to install dependencies, run the linter, and run the tests.
+
+```
+npm ci
+npm run lint
+npm test
+```
+
+Create a branch from `main` in this repository or in your fork. Push your branch and open a pull
+request targeting `main` in this repository. CI runs lint and tests on every pull request.
