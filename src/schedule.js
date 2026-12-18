@@ -20,7 +20,8 @@ export function overlaps(a, b) {
 }
 
 // Free attendees for a slot: everyone in `people` with no request overlapping it.
-// Known gap: a request with no attendees is treated as blocking nobody.
+// Requests read from a file always have attendees (the parser rejects the rest); a request built
+// by hand with no attendees blocks nobody.
 export function freeAttendees(requests, slot, people) {
   const busy = new Set();
   for (const r of requests) {

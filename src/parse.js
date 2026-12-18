@@ -16,3 +16,22 @@ export function parseRequest(line) {
 export function parseRequests(text) {
   return String(text).split('\n').map(parseRequest).filter(Boolean);
 }
+
+// Like parseRequests, but a request with no attendees is rejected and reported instead of accepted.
+// Returns { requests, errors }, where each error is { line, message } with a 1-based line number.
+// Blank lines and lines that are not requests at all are skipped silently, as in parseRequests.
+export function parseRequestsWithErrors(text) {
+  const requests = [];
+  const errors = [];
+  String(text).split('\n').forEach((raw, i) => {
+    const request = parseRequest(raw);
+    if (!request) return;
+    if (request.attendees.length === 0) {
+      const line = i + 1;
+      errors.push({ line, message: `line ${line}: missing attendee (request "${request.title}" has no attendees)` });
+      return;
+    }
+    requests.push(request);
+  });
+  return { requests, errors };
+}
