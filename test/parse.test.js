@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseRequest, parseRequests, readRequest } from '../src/parse.js';
 
 test('parses a full line', () => {
@@ -55,7 +56,7 @@ test('CLI prints the refusal on stderr and keeps the exit code contract', () => 
   const dir = mkdtempSync(join(tmpdir(), 'fr-'));
   const file = join(dir, 'r.txt');
   writeFileSync(file, 'ok | 2026-01-15 14:00 | 30 | ana\nSync | 2026-01-15 15:00 | 60\n');
-  const r = spawnSync(process.execPath, [new URL('../src/cli.js', import.meta.url).pathname, file], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL('../src/cli.js', import.meta.url)), file], { encoding: 'utf8' });
   assert.equal(r.status, 0);
   assert.match(r.stdout, /ok/);
   assert.doesNotMatch(r.stdout, /Sync/);
