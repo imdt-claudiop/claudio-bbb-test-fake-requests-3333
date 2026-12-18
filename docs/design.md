@@ -1,8 +1,8 @@
 # Design notes
 
 - `parse.js` turns text into request objects. Bad lines are skipped, never fatal.
-  A request with no attendees is also skipped, but reported: `parseRequestsWithErrors` returns
-  `{ requests, errors }` and the CLI prints each error to stderr as
+  A request with no attendees is also skipped: `parseRequests` drops it silently, and
+  `parseRequestsWithErrors` returns `{ requests, errors }` so the CLI can print each error to stderr as
   `line <n>: missing attendee (request "<title>" has no attendees)`.
 - `schedule.js` holds the conflict rules: two requests conflict when they overlap in time and share
   at least one attendee.

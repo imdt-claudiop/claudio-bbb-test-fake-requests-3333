@@ -63,3 +63,8 @@ test('an invalid date or duration is junk, not a missing-attendee error', () => 
   const { errors } = parseRequestsWithErrors('x | 2026-01-15 14:00 | -5 |');
   assert.deepEqual(errors, []);
 });
+
+test('parseRequests drops a request without attendees', () => {
+  const rs = parseRequests('A | 2026-01-15 14:00 | 60 | ana\nB | 2026-01-15 14:30 | 30 |\nC | 2026-01-15 14:30 | 30');
+  assert.deepEqual(rs.map((r) => r.title), ['A']);
+});

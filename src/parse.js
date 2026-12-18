@@ -14,10 +14,10 @@ export function parseRequest(line) {
 }
 
 export function parseRequests(text) {
-  return String(text).split('\n').map(parseRequest).filter(Boolean);
+  return parseRequestsWithErrors(text).requests;
 }
 
-// Like parseRequests, but a request with no attendees is rejected and reported instead of accepted.
+// Rejects a request with no attendees and reports it. parseRequests drops it silently.
 // Returns { requests, errors }, where each error is { line, message } with a 1-based line number.
 // Blank lines and lines that are not requests at all are skipped silently, as in parseRequests.
 export function parseRequestsWithErrors(text) {
