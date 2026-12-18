@@ -29,3 +29,14 @@ npm ci
 npm run lint
 npm test
 ```
+
+## Contributing
+
+Run the checks described in [Development](#development) locally before opening a pull request. They are the same ones the CI runs (Node 22).
+
+To open a pull request:
+
+1. Create a branch from the target branch.
+2. Make small, focused commits.
+3. Push the branch and open a pull request against the target branch.
+4. Wait for the `ci` check to pass: it runs lint and tests on every pull request.
