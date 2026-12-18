@@ -37,3 +37,15 @@ test('junk lines are skipped silently', () => {
   assert.equal(r.stderr, '');
   assert.equal(r.stdout, '2026-01-15 14:00 (30 min) a - ana\n');
 });
+
+test('conflicts give status 1 while rejections stay on stderr', () => {
+  const r = run([
+    'a | 2026-01-15 14:00 | 60 | ana',
+    'b | 2026-01-15 14:30 | 30 | ana',
+    'c | 2026-01-15 16:00 | 30 |',
+    '',
+  ].join('\n'));
+  assert.match(r.stdout, /conflict: "a" x "b" \(ana\)/);
+  assert.match(r.stderr, /line 3: request "c" has no attendees/);
+  assert.equal(r.status, 1);
+});

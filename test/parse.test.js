@@ -29,7 +29,7 @@ test('rejects a request without attendees', () => {
 
 test('reports only the request without attendees, with line number and title', () => {
   const { requests, errors } = parseRequestsWithErrors(
-    'a | 2026-01-15 14:00 | 30 | ana\n\nb | 2026-01-15 15:00 | 30 |\njunk',
+    'a | 2026-01-15 14:00 | 30 | ana\n\nb | 2026-01-15 15:00 | 30 |\njunk\nc | tomorrow | 30 | ana\nd | 2026-01-15 16:00 | x | ana',
   );
   assert.equal(requests.length, 1);
   assert.equal(errors.length, 1);
