@@ -29,3 +29,21 @@ npm ci
 npm run lint
 npm test
 ```
+
+## Como contribuir
+
+Antes de abrir um PR, rode localmente o mesmo conjunto que o CI roda no job `check`:
+
+```
+npm ci
+npm run lint
+npm test
+```
+
+O CLI sai com código 1 quando há conflito entre pedidos; isso é esperado e não indica falha.
+
+Para propor uma mudança:
+
+1. Crie uma branch a partir da `main`.
+2. Faça commits pequenos.
+3. Abra o PR contra a `main`, com lint e testes passando.
