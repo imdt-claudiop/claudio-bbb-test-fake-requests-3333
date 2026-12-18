@@ -57,11 +57,10 @@ test('flushes all missing-attendee diagnostics through a pipe', { timeout: 10000
   let stderr = '';
   child.stderr.setEncoding('utf8').on('data', (chunk) => { stderr += chunk; });
   child.stderr.pause();
-  // The CLI prints valid requests after it has queued all diagnostics.
-  child.stdout.setEncoding('utf8').on('data', (chunk) => {
-    stdout += chunk;
-    child.stderr.resume();
-  });
+  // Let diagnostics queue briefly, even if synchronous writes delay stdout.
+  const resumeStderr = setTimeout(() => child.stderr.resume(), 500);
+  t.after(() => clearTimeout(resumeStderr));
+  child.stdout.setEncoding('utf8').on('data', (chunk) => { stdout += chunk; });
 
   const [status] = await once(child, 'close');
   assert.equal(status, 0);
