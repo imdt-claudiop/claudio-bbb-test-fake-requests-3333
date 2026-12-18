@@ -55,10 +55,14 @@ test('flushes all missing-attendee diagnostics through a pipe', { timeout: 10000
 
   let stdout = '';
   let stderr = '';
-  child.stderr.setEncoding('utf8').on('data', (chunk) => { stderr += chunk; });
-  child.stderr.pause();
-  // Let diagnostics queue briefly, even if synchronous writes delay stdout.
-  const resumeStderr = setTimeout(() => child.stderr.resume(), 500);
+  let resumeStderr;
+  child.stderr.setEncoding('utf8').on('data', (chunk) => {
+    stderr += chunk;
+    if (resumeStderr) return;
+    // Start draining only 500 ms after the first diagnostic, so the rest queues in the pipe.
+    child.stderr.pause();
+    resumeStderr = setTimeout(() => child.stderr.resume(), 500);
+  });
   t.after(() => clearTimeout(resumeStderr));
   child.stdout.setEncoding('utf8').on('data', (chunk) => { stdout += chunk; });
 
