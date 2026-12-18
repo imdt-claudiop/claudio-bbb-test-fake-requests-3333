@@ -14,6 +14,9 @@ Team sync | 2026-01-15 14:00 | 30 | ana, bruno
 
 title, start time (UTC), duration in minutes, and a comma separated list of attendes.
 
+A request must have at least one attendee. If the attendee list is missing or empty, the CLI
+rejects the request and reports its line number on stderr. Other invalid lines are skipped silently.
+
 ## Usage
 
 ```
