@@ -20,7 +20,7 @@ title, start time (UTC), duration in minutes, and a comma separated list of atte
 npx fake-requests requests.txt
 ```
 
-Prints every request and every conflict. Exits with 1 when there is at least one conflict. Lines that are not valid requests, including requests with no attendees, are skipped and reported on stderr as `line N: reason`.
+Prints every request and every conflict. Exits with 1 when there is at least one conflict. Lines that are not requests are skipped silently. A request with no attendees is rejected and reported on stderr as `line N: reason`.
 
 ## Development
 

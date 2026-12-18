@@ -27,13 +27,12 @@ test('rejects a request without attendees', () => {
   assert.equal(parseRequest('x | 2026-01-15 14:00 | 30 | , ,'), null);
 });
 
-test('reports rejected lines with line number and a clear reason', () => {
+test('reports only the request without attendees, with line number and title', () => {
   const { requests, errors } = parseRequestsWithErrors(
     'a | 2026-01-15 14:00 | 30 | ana\n\nb | 2026-01-15 15:00 | 30 |\njunk',
   );
   assert.equal(requests.length, 1);
-  assert.equal(errors.length, 2);
+  assert.equal(errors.length, 1);
   assert.equal(errors[0].line, 3);
-  assert.match(errors[0].message, /no attendees.*participant is required/);
-  assert.equal(errors[1].line, 4);
+  assert.match(errors[0].message, /request "b" has no attendees.*participant is required/);
 });
