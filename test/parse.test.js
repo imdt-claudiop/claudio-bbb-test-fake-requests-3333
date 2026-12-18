@@ -88,3 +88,10 @@ test('CLI keeps exit code 1 for conflicts and still reports the refusal', (t) =>
   assert.match(r.stdout, /conflict: "Sync" x "Review" \(bruno\)/);
   assert.equal(r.stderr.trim(), 'error: line 3: request "Open" has no attendees (skipped)');
 });
+
+test('onReject stays silent for bad lines that also lack attendees', () => {
+  const rejected = [];
+  const text = ['Sync | not a date | 60', 'Sync | 2026-01-15 14:00 | -5'].join('\n');
+  assert.deepEqual(parseRequests(text, (...args) => rejected.push(args)), []);
+  assert.deepEqual(rejected, []);
+});

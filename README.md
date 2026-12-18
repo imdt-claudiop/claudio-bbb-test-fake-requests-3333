@@ -23,7 +23,7 @@ not affected by refused lines.
 npx fake-requests requests.txt
 ```
 
-Prints every request and every conflict. Exits with 1 when there is at least one conflict.
+Prints every valid request and every conflict. Requests without attendees are refused and reported on stderr (see above). Exits with 1 when there is at least one conflict.
 
 ## Development
 
