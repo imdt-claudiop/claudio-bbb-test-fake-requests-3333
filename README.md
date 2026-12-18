@@ -46,4 +46,4 @@ Para abrir um PR:
 1. Crie uma branch a partir da `main` e faça o commit das suas mudanças.
 2. Envie a branch com `git push -u origin <sua-branch>`.
 3. Abra um PR contra a `main`.
-4. Aguarde o check `ci` (lint e testes, Node 22) passar.
+4. Aguarde o check `check` do workflow `ci` (lint e testes, Node 22) passar.
